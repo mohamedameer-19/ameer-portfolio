@@ -4,13 +4,20 @@ import DimensionalHeading from './DimensionalHeading';
 import Interactive3DCard from './Interactive3DCard';
 
 function ProjectCard3D({ project }) {
+  const handleOpenProject = (e) => {
+    // If the click is already on an anchor tag, let default link action fire
+    if (e?.target?.closest('a')) return;
+    window.open(project.link, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <Interactive3DCard
       maxTilt={6}
       perspective={1100}
       scale={1.015}
       dataCursor="view"
-      className="group rounded-3xl bg-[#0D0D0D] border border-white/10 overflow-hidden hover:border-[#C9B47D]/60 hover:shadow-[0_25px_65px_rgba(201,180,125,0.18)]"
+      onClick={handleOpenProject}
+      className="group rounded-3xl bg-[#0D0D0D] border border-white/10 overflow-hidden hover:border-[#C9B47D]/60 hover:shadow-[0_25px_65px_rgba(201,180,125,0.18)] cursor-pointer"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 sm:p-10 lg:p-12" style={{ transformStyle: 'preserve-3d' }}>
         {/* Left Column: Project Info in 3D Space */}
