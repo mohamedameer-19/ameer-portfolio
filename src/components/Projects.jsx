@@ -81,7 +81,7 @@ function ProjectCard3D({ project }) {
               rel="noopener noreferrer"
               className="inline-flex items-center space-x-2 px-6 py-3 rounded-full bg-white text-black font-condensed tracking-wider text-sm font-bold uppercase transition-all duration-300 hover:bg-[#C9B47D] hover:shadow-[0_8px_25px_rgba(201,180,125,0.4)] hover:scale-105"
             >
-              <span>{project.hasLiveDemo ? 'Live Project' : 'Explore Details'}</span>
+              <span>{project.hasLiveDemo ? 'Live Project' : 'View on GitHub'}</span>
               <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
             </a>
           </div>
