@@ -125,7 +125,7 @@ export default function Projects() {
       subtitle: 'EMERGENCY DONOR PLATFORM',
       desc: 'A full-stack blood donation platform connecting emergency donors with hospitals in real-time across Tamil Nadu. Built with responsive donor matching, geolocation filters, and instant emergency requests.',
       tech: ['React', 'Tailwind CSS', 'Vite', 'Firebase', 'Realtime DB'],
-      link: 'https://bloodconnect-tn.netlify.app/',
+      link: 'https://blood-connect-tn.vercel.app',
       image: '/projects/bloodconnect.jpg',
       hasLiveDemo: true,
     },
