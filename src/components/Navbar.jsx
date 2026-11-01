@@ -169,7 +169,7 @@ export default function Navbar({ isLoaded = false }) {
         <div className="flex flex-col sm:flex-row items-center justify-between pt-6 border-t border-neutral-900 text-xs text-neutral-400 font-mono tracking-wider space-y-4 sm:space-y-0">
           <div className="flex items-center space-x-6">
             <a
-              href="https://github.com/mohamedameer192008"
+              href="https://github.com/mohamedameer-19"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#C9B47D] flex items-center space-x-1"

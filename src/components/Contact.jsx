@@ -146,7 +146,7 @@ export default function Contact() {
 
               {/* GitHub Card */}
               <a
-                href="https://github.com/mohamedameer192008"
+                href="https://github.com/mohamedameer-19"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block"
@@ -170,7 +170,7 @@ export default function Contact() {
                           CODE REPOSITORIES
                         </span>
                         <span className="font-mono text-xs sm:text-sm text-neutral-200 group-hover:text-white transition-colors">
-                          github.com/mohamedameer192008
+                          github.com/mohamedameer-19
                         </span>
                       </div>
                     </div>

@@ -86,7 +86,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               <li>
                 <a
-                  href="https://github.com/mohamedameer192008"
+                  href="https://github.com/mohamedameer-19"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#C9B47D] hover:translate-x-1 inline-flex items-center space-x-2 transition-transform duration-200"
