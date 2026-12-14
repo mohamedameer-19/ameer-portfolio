@@ -186,6 +186,13 @@ export default function Navbar({ isLoaded = false }) {
               <span>LINKEDIN</span>
               <ArrowUpRight className="w-3 h-3" />
             </a>
+            <a
+              href="mailto:mohamedameer93616326@gmail.com"
+              className="hover:text-[#C9B47D] flex items-center space-x-1"
+            >
+              <span>EMAIL</span>
+              <ArrowUpRight className="w-3 h-3" />
+            </a>
           </div>
           <div>
             <span>SECOND-YEAR B.E. CSE (AI & ML) • KSRCT</span>

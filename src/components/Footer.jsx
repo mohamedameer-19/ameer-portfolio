@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Heart } from 'lucide-react';
+import { ArrowUp, Mail } from 'lucide-react';
 import { LinkedinIcon, GithubIcon } from './SocialIcons';
 import Interactive3DCard from './Interactive3DCard';
 
@@ -104,6 +104,15 @@ export default function Footer() {
                 >
                   <LinkedinIcon className="w-3.5 h-3.5" />
                   <span>LinkedIn Profile</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:mohamedameer93616326@gmail.com"
+                  className="hover:text-[#C9B47D] hover:translate-x-1 inline-flex items-center space-x-2 transition-transform duration-200"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Email Me</span>
                 </a>
               </li>
             </ul>

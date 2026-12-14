@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, Send, CheckCircle2, Copy, Check } from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle2, Copy, Check, AlertCircle } from 'lucide-react';
 import { LinkedinIcon, GithubIcon } from './SocialIcons';
 import confetti from 'canvas-confetti';
 import DimensionalHeading from './DimensionalHeading';
@@ -9,23 +9,70 @@ export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [needsActivation, setNeedsActivation] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [copied, setCopied] = useState(false);
 
-  const emailPlaceholder = "mohamedameer.dev@gmail.com";
+  const contactEmail = 'mohamedameer93616326@gmail.com';
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(emailPlaceholder);
+  const handleCopyEmail = (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    navigator.clipboard.writeText(contactEmail);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e) => {
+  const getMailtoUrl = () => {
+    const subject = encodeURIComponent(
+      formData.name ? `Portfolio Inquiry from ${formData.name}` : 'Portfolio Inquiry'
+    );
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    );
+    return `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError('');
+    setNeedsActivation(false);
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: `Portfolio Inquiry from ${formData.name}`,
+          _replyto: formData.email,
+          _captcha: 'false',
+          _template: 'table',
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      const serverMsg = String(data.message || '');
+
+      if (serverMsg.toLowerCase().includes('activation')) {
+        setNeedsActivation(true);
+        return;
+      }
+
+      if (!response.ok || (data.success !== 'true' && data.success !== true)) {
+        throw new Error(serverMsg || 'Unable to send message right now.');
+      }
+
       setSubmitted(true);
       confetti({
         particleCount: 80,
@@ -33,7 +80,13 @@ export default function Contact() {
         origin: { y: 0.7 },
         colors: ['#C9B47D', '#FFFFFF', '#DFC692'],
       });
-    }, 800);
+    } catch (err) {
+      setSubmitError(
+        err.message || 'Could not send directly. Please try again or use your email app below.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -71,38 +124,47 @@ export default function Contact() {
             {/* 3D Contact Cards Stack */}
             <div className="space-y-4 max-w-md">
               {/* Email Card */}
-              <Interactive3DCard
-                maxTilt={8}
-                perspective={750}
-                scale={1.03}
-                onClick={handleCopyEmail}
-                className="p-4 rounded-xl bg-[#0D0D0D] border border-white/10 hover:border-[#C9B47D]/60 hover:bg-[#121212] transition-colors cursor-pointer shadow-lg"
+              <a
+                href={`mailto:${contactEmail}`}
+                className="block group"
+                title={`Send email to ${contactEmail}`}
               >
-                <div className="flex items-center justify-between" style={{ transformStyle: 'preserve-3d' }}>
-                  <div className="flex items-center space-x-4" style={{ transformStyle: 'preserve-3d' }}>
-                    <div
-                      className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-[#C9B47D] group-hover:scale-110 transition-transform"
-                      style={{ transform: 'translateZ(24px)' }}
+                <Interactive3DCard
+                  maxTilt={8}
+                  perspective={750}
+                  scale={1.03}
+                  className="p-4 rounded-xl bg-[#0D0D0D] border border-white/10 hover:border-[#C9B47D]/60 hover:bg-[#121212] transition-colors cursor-pointer shadow-lg"
+                >
+                  <div className="flex items-center justify-between gap-2" style={{ transformStyle: 'preserve-3d' }}>
+                    <div className="flex items-center space-x-4 min-w-0" style={{ transformStyle: 'preserve-3d' }}>
+                      <div
+                        className="w-10 h-10 shrink-0 rounded-lg bg-white/5 flex items-center justify-center text-[#C9B47D] group-hover:scale-110 transition-transform"
+                        style={{ transform: 'translateZ(24px)' }}
+                      >
+                        <Mail className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0" style={{ transform: 'translateZ(18px)' }}>
+                        <span className="block font-mono text-[10px] tracking-widest text-neutral-500 uppercase font-semibold">
+                          EMAIL ME
+                        </span>
+                        <span className="block font-mono text-xs sm:text-sm text-neutral-200 group-hover:text-white transition-colors truncate">
+                          {contactEmail}
+                        </span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      title={copied ? 'Copied!' : 'Copy email address'}
+                      aria-label="Copy email address"
+                      className="shrink-0 text-neutral-400 hover:text-[#C9B47D] transition-colors p-2 rounded-lg hover:bg-white/5"
+                      style={{ transform: 'translateZ(26px)' }}
                     >
-                      <Mail className="w-5 h-5" />
-                    </div>
-                    <div style={{ transform: 'translateZ(18px)' }}>
-                      <span className="block font-mono text-[10px] tracking-widest text-neutral-500 uppercase font-semibold">
-                        EMAIL ME
-                      </span>
-                      <span className="font-mono text-xs sm:text-sm text-neutral-200 group-hover:text-white transition-colors">
-                        {emailPlaceholder}
-                      </span>
-                    </div>
+                      {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                    </button>
                   </div>
-                  <div
-                    className="text-neutral-400 group-hover:text-[#C9B47D] transition-colors p-2"
-                    style={{ transform: 'translateZ(26px)' }}
-                  >
-                    {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-                  </div>
-                </div>
-              </Interactive3DCard>
+                </Interactive3DCard>
+              </a>
 
               {/* LinkedIn Card */}
               <a
@@ -248,6 +310,7 @@ export default function Contact() {
                     </label>
                     <input
                       type="text"
+                      name="name"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -262,6 +325,7 @@ export default function Contact() {
                     </label>
                     <input
                       type="email"
+                      name="email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -275,6 +339,7 @@ export default function Contact() {
                       MESSAGE *
                     </label>
                     <textarea
+                      name="message"
                       required
                       rows={5}
                       value={formData.message}
@@ -283,6 +348,46 @@ export default function Contact() {
                       className="w-full px-4 py-3.5 rounded-xl bg-black/40 border border-white/10 focus:border-[#C9B47D] focus:ring-1 focus:ring-[#C9B47D] focus:bg-black/60 outline-none text-white text-sm font-sans transition-all placeholder:text-neutral-600 resize-none"
                     />
                   </div>
+
+                  {needsActivation && (
+                    <div
+                      className="p-3.5 rounded-xl bg-[#C9B47D]/10 border border-[#C9B47D]/40 text-neutral-200 text-xs flex flex-col gap-2"
+                      style={{ transform: 'translateZ(24px)' }}
+                    >
+                      <div className="flex items-start space-x-2">
+                        <Mail className="w-4 h-4 text-[#C9B47D] shrink-0 mt-0.5" />
+                        <span>
+                          One-time activation needed: open <strong>{contactEmail}</strong> (check Inbox or Spam) and click <strong>Activate Form</strong> in the email from FormSubmit. After that, every inquiry will arrive directly in your inbox.
+                        </span>
+                      </div>
+                      <a
+                        href={getMailtoUrl()}
+                        className="inline-flex items-center space-x-1.5 text-[#C9B47D] hover:underline font-mono uppercase tracking-wider text-[11px] ml-6"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Or send right now via Email App</span>
+                      </a>
+                    </div>
+                  )}
+
+                  {submitError && (
+                    <div
+                      className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-200 text-xs flex flex-col gap-2"
+                      style={{ transform: 'translateZ(24px)' }}
+                    >
+                      <div className="flex items-start space-x-2">
+                        <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                        <span>{submitError}</span>
+                      </div>
+                      <a
+                        href={getMailtoUrl()}
+                        className="inline-flex items-center space-x-1.5 text-[#C9B47D] hover:underline font-mono uppercase tracking-wider text-[11px] ml-6"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Open in Email App instead</span>
+                      </a>
+                    </div>
+                  )}
 
                   <div style={{ transform: 'translateZ(30px)' }}>
                     <button

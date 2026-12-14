@@ -135,9 +135,9 @@ export default function Projects() {
       subtitle: 'ACADEMIC CALCULATION ENGINE',
       desc: 'An intuitive academic calculation engine designed for students to evaluate subject-wise marks, compute weighted semester averages, and track progress toward academic milestones.',
       tech: ['HTML5', 'CSS3', 'JavaScript', 'DOM Engine', 'Data Analytics'],
-      link: 'https://github.com/mohamedameer-19/NovaCal',
+      link: 'https://novacal-iota.vercel.app/',
       image: '/projects/novacal.jpg',
-      hasLiveDemo: false,
+      hasLiveDemo: true,
     },
     {
       id: '03',
@@ -145,9 +145,9 @@ export default function Projects() {
       subtitle: 'ACADEMIC PERFORMANCE DASHBOARD',
       desc: 'A responsive web application and academic analytics platform built to calculate student averages, track multi-subject grade trends, and generate comprehensive class performance reports.',
       tech: ['HTML5', 'CSS3', 'JavaScript', 'DOM API', 'LocalStorage'],
-      link: 'https://github.com/mohamedameer-19/Apex---Calculator',
+      link: 'https://apex-calculator-two.vercel.app/',
       image: '/projects/apexcalculator.jpg',
-      hasLiveDemo: false,
+      hasLiveDemo: true,
     },
   ];
 
