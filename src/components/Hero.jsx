@@ -8,6 +8,7 @@ export default function Hero({ isLoaded = false }) {
   const visualsRef = useRef(null);
   const glowRef = useRef(null);
   const letterRefs = useRef([]);
+  const baseRefs = useRef([]);
   const goldRefs = useRef([]);
   const outlineRefs = useRef([]);
 
@@ -172,29 +173,31 @@ export default function Hero({ isLoaded = false }) {
 
       for (let i = 0; i < 8; i++) {
         const letterEl = letterRefs.current[i];
+        const baseEl = baseRefs.current[i];
         const goldEl = goldRefs.current[i];
         const outlineEl = outlineRefs.current[i];
         if (!letterEl) continue;
 
         const distFromCursor = i - currentCharIndex;
         const gaussian = Math.exp(-(distFromCursor * distFromCursor) / 1.45);
-        const magneticWeight = gaussian * hoverIntensity;
+        const magneticWeight = Math.min(1, gaussian * 1.25) * hoverIntensity;
 
         // Click shockwave ring
         const distFromRipple = Math.abs(i - rippleOrigin);
         const waveRing = Math.exp(-Math.pow(distFromRipple - rippleRadius, 2) / 1.1);
-        const shockBoost = waveRing * rippleEnergy;
+        const shockBoost = Math.min(1, waveRing * 1.25 * rippleEnergy);
 
-        // Continuous subtle breathing wave + periodic Champagne Gold shimmer even at rest
+        // Continuous subtle breathing wave + full gold sweep across each letter
         const idleBreath = Math.sin(time * 2.0 + i * 0.6) * 4.5 * (1 - hoverIntensity * 0.4);
         const sweepDist = i - ambientSweepPos;
-        const ambientShimmer = Math.exp(-(sweepDist * sweepDist) / 1.6) * 0.58 * (1 - hoverIntensity * 0.5);
+        const ambientShimmer = Math.exp(-(sweepDist * sweepDist) / 1.35) * (1 - hoverIntensity * 0.5);
 
         const targetLift = idleBreath + magneticWeight * 18 + shockBoost * 26;
         charLift[i] += (targetLift - charLift[i]) * 0.16;
 
-        const targetGold = Math.min(0.95, magneticWeight * 0.92 + shockBoost * 0.95 + ambientShimmer);
-        charGold[i] += (targetGold - charGold[i]) * 0.14;
+        const targetGold = Math.min(1, Math.max(magneticWeight, shockBoost, ambientShimmer));
+        charGold[i] += (targetGold - charGold[i]) * 0.22;
+        const goldAmt = charGold[i] > 0.96 ? 1 : charGold[i] < 0.02 ? 0 : charGold[i];
 
         const liftY = (-charLift[i]).toFixed(2);
         const liftZ = (Math.max(0, charLift[i]) * 1.8).toFixed(1);
@@ -204,12 +207,16 @@ export default function Hero({ isLoaded = false }) {
 
         letterEl.style.transform = `translate3d(0, ${liftY}px, ${liftZ}px) rotateX(${charRotX}deg) rotateY(${charRotY}deg) scale3d(${charScale}, ${charScale}, 1)`;
 
+        if (baseEl) {
+          baseEl.style.opacity = (1 - goldAmt).toFixed(3);
+        }
+
         if (goldEl) {
-          goldEl.style.opacity = charGold[i].toFixed(3);
+          goldEl.style.opacity = goldAmt.toFixed(3);
         }
 
         if (outlineEl) {
-          const depthFactor = Math.min(1, 0.25 + (magneticWeight + shockBoost + ambientShimmer * 0.6));
+          const depthFactor = Math.min(1, 0.25 + Math.max(magneticWeight, shockBoost, ambientShimmer * 0.7));
           const outX = (-3.5 * depthFactor - distFromCursor * 1.1 * hoverIntensity).toFixed(2);
           const outY = (6.5 * depthFactor).toFixed(2);
           outlineEl.style.opacity = (depthFactor * 0.85).toFixed(3);
@@ -335,7 +342,8 @@ export default function Hero({ isLoaded = false }) {
                     className="absolute inset-0 pointer-events-none select-none"
                     style={{
                       color: 'transparent',
-                      WebkitTextStroke: '1.5px rgba(158, 139, 87, 0.85)',
+                      WebkitTextStroke: '1.5px rgba(155, 116, 25, 0.78)',
+                      textShadow: 'none',
                       opacity: 0,
                       willChange: 'transform, opacity',
                     }}
@@ -344,16 +352,32 @@ export default function Hero({ isLoaded = false }) {
                   </span>
 
                   {/* Base Obsidian Ink Character */}
-                  <span className="relative z-10 inline-block">{char}</span>
+                  <span
+                    ref={(el) => {
+                      baseRefs.current[index] = el;
+                    }}
+                    className="relative z-10 inline-block"
+                    style={{
+                      opacity: 1,
+                      willChange: 'opacity',
+                    }}
+                  >
+                    {char}
+                  </span>
 
-                  {/* Liquid Champagne Gold Specular Sheen Overlay */}
+                  {/* Full-Coverage Liquid Metallic Gold Overlay */}
                   <span
                     ref={(el) => {
                       goldRefs.current[index] = el;
                     }}
                     aria-hidden="true"
-                    className="absolute inset-0 z-20 pointer-events-none select-none text-gold-gradient"
+                    className="absolute inset-0 z-20 pointer-events-none select-none"
                     style={{
+                      backgroundImage: 'linear-gradient(135deg, #E5BC50 0%, #C99E32 48%, #9B7419 100%)',
+                      WebkitBackgroundClip: 'text',
+                      backgroundClip: 'text',
+                      WebkitTextFillColor: 'transparent',
+                      textShadow: 'none',
                       opacity: 0,
                       willChange: 'opacity',
                     }}
