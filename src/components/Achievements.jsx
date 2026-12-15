@@ -187,12 +187,24 @@ const CERTIFICATE_GALLERIES = {
     ],
   },
   nptel: {
-    title: 'NPTEL ELITE CERTIFICATE',
-    subtitle: 'IIT Kharagpur & SWAYAM',
-    badgeText: 'ELITE (SILVER MEDAL)',
+    title: 'NPTEL ELITE CERTIFICATES',
+    subtitle: 'IIT Madras, IIT Kharagpur & SWAYAM',
+    badgeText: '2 ELITE CERTS',
     items: [
       {
         id: '01',
+        title: 'The Joy of Computing using Python',
+        recipient: 'Mohamed Ameer M',
+        certNo: 'NPTEL26CS136S1268401639',
+        issuedDate: 'Jul-Oct 2026 (12 week course)',
+        verifyUrl: 'https://nptel.ac.in/noc/Ecertificate/?q=NPTEL26CS136S1268401639',
+        pdfUrl: '/certificates/nptel-joy-of-computing-python.pdf',
+        imgUrl: '/certificates/nptel-joy-of-computing-python.jpg',
+        issuer: 'IIT Madras & NPTEL (Funded by MoE, Govt. of India)',
+        grade: 'Elite Silver (Score: 79% • 4 Credits)',
+      },
+      {
+        id: '02',
         title: 'Effective Learning for Professional Development',
         recipient: 'Mohamed Ameer M',
         certNo: 'NPTEL26HS03S862000869',
@@ -314,16 +326,16 @@ export default function Achievements() {
     },
     {
       id: '02',
-      date: 'FEB-APR 2026',
-      type: 'ELITE (SILVER)',
+      date: '2 CERTIFICATES',
+      type: '2 ELITE CERTS',
       category: 'AWARDS & RECOGNITION',
-      title: 'Effective Learning for Professional Development',
-      organization: 'NPTEL (IIT Kharagpur)',
+      title: 'The Joy of Computing using Python & Effective Learning',
+      organization: 'NPTEL (IIT Madras & IIT Kharagpur)',
       excerpt:
-        'Achieved Elite Silver medal with a consolidated score of 79% in Effective Learning for Professional Development by IIT Kharagpur and SWAYAM.',
+        'Earned Elite Silver (79% consolidated score) in "The Joy of Computing using Python" (IIT Madras, 12-week course) and "Effective Learning for Professional Development" (IIT Kharagpur) via SWAYAM.',
       icon: Award,
       galleryKey: 'nptel',
-      badgeLabel: 'CLICK TO VIEW ELITE CERTIFICATE',
+      badgeLabel: 'CLICK TO VIEW ALL 2 CERTIFICATES',
     },
 
     // B. Certifications & Workshops
@@ -493,8 +505,8 @@ export default function Achievements() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Bar: Title, Counter & Controls */}
-            <div className="w-full flex items-center justify-between pb-4 mb-3 border-b border-white/10 text-xs font-mono">
-              <div className="flex items-center space-x-3">
+            <div className="w-full flex flex-wrap items-center justify-between gap-2 pb-4 mb-3 border-b border-white/10 text-xs font-mono">
+              <div className="flex flex-wrap items-center gap-2.5 min-w-0">
                 <span className="px-3 py-1 rounded-full bg-[#C9B47D]/15 text-[#C9B47D] font-bold tracking-wider">
                   {currentGallery.title}
                 </span>
@@ -503,6 +515,9 @@ export default function Achievements() {
                     {String(activeCertIndex + 1).padStart(2, '0')} / {String(currentItems.length).padStart(2, '0')}
                   </span>
                 )}
+                <span className="text-neutral-200 font-sans font-medium truncate max-w-[260px] sm:max-w-sm">
+                  {activeCert.title}
+                </span>
               </div>
 
               <div className="flex items-center space-x-2">
