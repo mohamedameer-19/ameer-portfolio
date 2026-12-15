@@ -64,42 +64,8 @@ export default function Hero({ isLoaded = false }) {
     let rippleEnergy = 0;
     let rippleOrigin = 3.5;
     let rippleRadius = 0;
-    let paletteIndex = 0;
     const charLift = new Array(8).fill(0);
     const charGold = new Array(8).fill(0);
-
-    // Curated Mid-Gold + Royal Burgundy Luxury Accent Palettes (Default: Royal Burgundy)
-    const palettes = [
-      {
-        gradient: 'linear-gradient(135deg, #D4C3A3 0%, #C9B47D 35%, #881337 72%, #4C0519 100%)',
-        stroke: '1.5px rgba(136, 19, 55, 0.72)',
-        glow: 'radial-gradient(circle, rgba(201, 180, 125, 0.45) 0%, rgba(136, 19, 55, 0.22) 48%, transparent 75%)',
-      },
-      {
-        gradient: 'linear-gradient(135deg, #D4C3A3 0%, #C9B47D 38%, #0F766E 74%, #064E3B 100%)',
-        stroke: '1.5px rgba(15, 118, 110, 0.72)',
-        glow: 'radial-gradient(circle, rgba(201, 180, 125, 0.45) 0%, rgba(15, 118, 110, 0.22) 48%, transparent 75%)',
-      },
-      {
-        gradient: 'linear-gradient(135deg, #D4C3A3 0%, #C9B47D 38%, #2563EB 74%, #1E3A8A 100%)',
-        stroke: '1.5px rgba(30, 58, 138, 0.72)',
-        glow: 'radial-gradient(circle, rgba(201, 180, 125, 0.45) 0%, rgba(37, 99, 235, 0.22) 48%, transparent 75%)',
-      },
-    ];
-
-    const applyPalette = (idx) => {
-      const p = palettes[idx];
-      if (glow) glow.style.background = p.glow;
-      for (let i = 0; i < 8; i++) {
-        if (goldRefs.current[i]) {
-          goldRefs.current[i].style.backgroundImage = p.gradient;
-        }
-        if (outlineRefs.current[i]) {
-          outlineRefs.current[i].style.webkitTextStroke = p.stroke;
-        }
-      }
-    };
-    applyPalette(0);
 
     // Page-wide 3D Tilt tracking
     const handleHeroMouseMove = (e) => {
@@ -142,8 +108,6 @@ export default function Hero({ isLoaded = false }) {
       } else {
         rippleOrigin = 3.5;
       }
-      paletteIndex = (paletteIndex + 1) % palettes.length;
-      applyPalette(paletteIndex);
       rippleEnergy = 1;
       rippleRadius = 0;
     };
@@ -319,13 +283,13 @@ export default function Hero({ isLoaded = false }) {
     >
       {/* Main Centerpieces */}
       <div className="flex-1 flex flex-col items-center justify-center my-auto w-full max-w-7xl mx-auto text-center relative z-10" style={{ transformStyle: 'preserve-3d' }}>
-        {/* Warm Champagne Gold Ambient Spotlight Behind CREATIVE */}
+        {/* Soft Emerald Ambient Spotlight Behind CREATIVE */}
         <div
           ref={glowRef}
           aria-hidden="true"
           className="pointer-events-none absolute top-1/2 left-1/2 w-[55vw] max-w-[680px] h-[24vw] max-h-[280px] rounded-full blur-3xl"
           style={{
-            background: 'radial-gradient(circle, rgba(201, 180, 125, 0.42) 0%, rgba(223, 198, 146, 0.16) 45%, transparent 75%)',
+            background: 'radial-gradient(circle, rgba(15, 118, 110, 0.24) 0%, rgba(15, 118, 110, 0.08) 50%, transparent 75%)',
             transform: 'translate3d(-50%, -50%, -20px)',
             opacity: 0.32,
             willChange: 'transform, opacity',
@@ -378,7 +342,7 @@ export default function Hero({ isLoaded = false }) {
                     className="absolute inset-0 pointer-events-none select-none"
                     style={{
                       color: 'transparent',
-                      WebkitTextStroke: '1.5px rgba(136, 19, 55, 0.72)',
+                      WebkitTextStroke: '1.5px rgba(15, 118, 110, 0.55)',
                       textShadow: 'none',
                       opacity: 0,
                       willChange: 'transform, opacity',
@@ -401,7 +365,7 @@ export default function Hero({ isLoaded = false }) {
                     {char}
                   </span>
 
-                  {/* Full-Letter Dual-Tone Mid-Gold & Royal Burgundy Overlay */}
+                  {/* Full-Letter Solid Single Color Overlay (Deep Emerald Teal) */}
                   <span
                     ref={(el) => {
                       goldRefs.current[index] = el;
@@ -409,10 +373,7 @@ export default function Hero({ isLoaded = false }) {
                     aria-hidden="true"
                     className="absolute inset-0 z-20 pointer-events-none select-none"
                     style={{
-                      backgroundImage: 'linear-gradient(135deg, #D4C3A3 0%, #C9B47D 35%, #881337 72%, #4C0519 100%)',
-                      WebkitBackgroundClip: 'text',
-                      backgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
+                      color: '#0F766E',
                       textShadow: 'none',
                       opacity: 0,
                       willChange: 'opacity',
