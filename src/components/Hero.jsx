@@ -283,13 +283,13 @@ export default function Hero({ isLoaded = false }) {
     >
       {/* Main Centerpieces */}
       <div className="flex-1 flex flex-col items-center justify-center my-auto w-full max-w-7xl mx-auto text-center relative z-10" style={{ transformStyle: 'preserve-3d' }}>
-        {/* Soft Emerald Ambient Spotlight Behind CREATIVE */}
+        {/* Soft Midnight Cobalt Ambient Spotlight Behind CREATIVE */}
         <div
           ref={glowRef}
           aria-hidden="true"
           className="pointer-events-none absolute top-1/2 left-1/2 w-[55vw] max-w-[680px] h-[24vw] max-h-[280px] rounded-full blur-3xl"
           style={{
-            background: 'radial-gradient(circle, rgba(15, 118, 110, 0.24) 0%, rgba(15, 118, 110, 0.08) 50%, transparent 75%)',
+            background: 'radial-gradient(circle, rgba(29, 78, 216, 0.22) 0%, rgba(29, 78, 216, 0.08) 50%, transparent 75%)',
             transform: 'translate3d(-50%, -50%, -20px)',
             opacity: 0.32,
             willChange: 'transform, opacity',
@@ -342,7 +342,7 @@ export default function Hero({ isLoaded = false }) {
                     className="absolute inset-0 pointer-events-none select-none"
                     style={{
                       color: 'transparent',
-                      WebkitTextStroke: '1.5px rgba(15, 118, 110, 0.55)',
+                      WebkitTextStroke: '1.5px rgba(29, 78, 216, 0.55)',
                       textShadow: 'none',
                       opacity: 0,
                       willChange: 'transform, opacity',
@@ -365,7 +365,7 @@ export default function Hero({ isLoaded = false }) {
                     {char}
                   </span>
 
-                  {/* Full-Letter Solid Single Color Overlay (Deep Emerald Teal) */}
+                  {/* Full-Letter Solid Single Color Overlay (Midnight Cobalt Blue) */}
                   <span
                     ref={(el) => {
                       goldRefs.current[index] = el;
@@ -373,7 +373,7 @@ export default function Hero({ isLoaded = false }) {
                     aria-hidden="true"
                     className="absolute inset-0 z-20 pointer-events-none select-none"
                     style={{
-                      color: '#0F766E',
+                      color: '#1D4ED8',
                       textShadow: 'none',
                       opacity: 0,
                       willChange: 'opacity',
