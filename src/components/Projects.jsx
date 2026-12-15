@@ -20,7 +20,7 @@ function ProjectCard3D({ project }) {
       scale={1.02}
       dataCursor="view"
       onClick={handleOpenProject}
-      className="group rounded-2xl bg-[#0c0c0c]/80 backdrop-blur-md border border-white/10 overflow-hidden hover:border-[#C9B47D]/60 hover:bg-[#121212]/90 transition-colors cursor-pointer shadow-lg hover:shadow-[0_20px_55px_rgba(201,180,125,0.18)]"
+      className="group rounded-2xl bg-[#0c0c0c]/72 backdrop-blur-md border border-white/10 overflow-hidden hover:border-[#C9B47D]/60 hover:bg-[#121212]/85 transition-colors cursor-pointer shadow-lg hover:shadow-[0_20px_55px_rgba(201,180,125,0.18)]"
     >
       <div
         className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center p-4 sm:p-6"

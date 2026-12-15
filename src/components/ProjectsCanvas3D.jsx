@@ -16,7 +16,7 @@ export default function ProjectsCanvas3D({ containerRef }) {
     const width = mount.clientWidth || window.innerWidth;
     const height = mount.clientHeight || 800;
 
-    // --- High-Performance Renderer Setup ---
+    // --- High-Performance WebGL Renderer ---
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
       antialias: !isMobile,
@@ -25,6 +25,8 @@ export default function ProjectsCanvas3D({ containerRef }) {
     renderer.setPixelRatio(isMobile ? 1.0 : Math.min(window.devicePixelRatio, 1.5));
     renderer.setSize(width, height);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
     mount.appendChild(renderer.domElement);
 
     // --- Scene & Camera ---
@@ -40,29 +42,35 @@ export default function ProjectsCanvas3D({ containerRef }) {
       return { halfW, halfH };
     };
 
-    // --- Luxury Champagne Studio Lighting ---
-    const ambientLight = new THREE.AmbientLight(0xffffff, 2.1);
+    // --- Vivid Studio & Jewel-Tone Lighting (Matching TechCanvas3D richness) ---
+    const ambientLight = new THREE.AmbientLight(0xffffff, 2.3);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xd4c3a3, 3.8);
+    const keyLight = new THREE.DirectionalLight(0xdfc692, 4.0);
     keyLight.position.set(8, 12, 10);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xc9b47d, 2.4);
-    rimLight.position.set(-10, -8, 7);
-    scene.add(rimLight);
+    const cyanLight = new THREE.DirectionalLight(0x61dafb, 2.4);
+    cyanLight.position.set(-10, -6, 8);
+    scene.add(cyanLight);
+
+    const roseLight = new THREE.DirectionalLight(0xf472b6, 1.8);
+    roseLight.position.set(10, -10, 6);
+    scene.add(roseLight);
 
     let cursorLight = null;
     if (!isMobile) {
-      cursorLight = new THREE.PointLight(0xfff1d0, 0, 22);
+      cursorLight = new THREE.PointLight(0xfff1d0, 0, 24);
       cursorLight.position.set(0, 0, 7);
       scene.add(cursorLight);
     }
 
     // --- Shared Geometries ---
-    const sharedBoxGeo = new THREE.BoxGeometry(1.55, 1.55, 0.34);
+    const sharedBoxGeo = new THREE.BoxGeometry(1.85, 1.85, 0.42);
     const sharedEdgeGeo = new THREE.EdgesGeometry(sharedBoxGeo);
-    const sharedRingGeo = isMobile ? null : new THREE.TorusGeometry(1.25, 0.03, 8, 32);
+    const sharedRingGeo = isMobile ? null : new THREE.TorusGeometry(1.48, 0.036, 8, 36);
+    const crystalGeo = new THREE.IcosahedronGeometry(2.1, 0);
+    const crystalEdgeGeo = new THREE.EdgesGeometry(crystalGeo);
     const particleGeo = new THREE.SphereGeometry(1, 10, 10);
 
     const disposableTextures = [];
@@ -71,9 +79,9 @@ export default function ProjectsCanvas3D({ containerRef }) {
     const createBadgeTexture = ({
       title,
       sub = '',
-      bgColor1 = '#1C1810',
-      bgColor2 = '#0A0907',
-      textColor = '#F5E8C7',
+      bgColor1 = '#1a1a1a',
+      bgColor2 = '#080808',
+      textColor = '#FFFFFF',
       accentColor = '#C9B47D',
     }) => {
       const canvas = document.createElement('canvas');
@@ -100,26 +108,28 @@ export default function ProjectsCanvas3D({ containerRef }) {
       ctx.closePath();
       ctx.fill();
 
+      // Vibrant metallic outer border
       ctx.strokeStyle = accentColor;
-      ctx.lineWidth = 14;
+      ctx.lineWidth = 16;
       ctx.stroke();
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+      // Crisp inner highlight border
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
       ctx.lineWidth = 4;
       ctx.stroke();
 
       ctx.fillStyle = textColor;
-      ctx.font = '900 120px "Bebas Neue", sans-serif';
+      ctx.font = '900 132px "Bebas Neue", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(title, 256, sub ? 215 : 256);
 
       if (sub) {
-        ctx.fillStyle = 'rgba(243, 233, 223, 0.85)';
-        ctx.font = '700 42px "Inter", sans-serif';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.font = '700 44px "Inter", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(sub, 256, 355);
+        ctx.fillText(sub, 256, 358);
       }
 
       const texture = new THREE.CanvasTexture(canvas);
@@ -130,88 +140,88 @@ export default function ProjectsCanvas3D({ containerRef }) {
       return texture;
     };
 
-    // Normalized viewport coordinates (xFrac in [-0.66, 0.66], yFrac in [-0.72, 0.72])
-    // Guarantee every 3D element stays cleanly INSIDE the visible section bounds at any window size
+    // Vivid Jewel-Tone & Champagne Gold 3D Project Cubes framed cleanly inside viewport
     const itemsConfig = [
       {
         title: '01',
         sub: 'BLOOD TN',
-        accentColor: '#C9B47D',
-        bgColor1: '#2D2414',
-        bgColor2: '#0D0B07',
-        textColor: '#F5E8C7',
-        xFrac: -0.64,
-        yFrac: 0.68,
-        z: 1.0,
-        scale: 1.0,
+        accentColor: '#F43F5E',
+        bgColor1: '#881337',
+        bgColor2: '#2A0510',
+        textColor: '#FFE4E6',
+        xFrac: -0.68,
+        yFrac: 0.72,
+        z: 1.1,
+        scale: 1.05,
         speed: 1.0,
-        hasRing: true,
       },
       {
         title: '02',
         sub: 'NOVACAL',
         accentColor: '#DFC692',
-        bgColor1: '#242018',
-        bgColor2: '#0B0A08',
-        textColor: '#FFFFFF',
-        xFrac: 0.64,
-        yFrac: 0.62,
-        z: 1.2,
-        scale: 1.05,
-        speed: 1.1,
+        bgColor1: '#5C4718',
+        bgColor2: '#1A1305',
+        textColor: '#FFF1D0',
+        xFrac: 0.68,
+        yFrac: 0.68,
+        z: 1.3,
+        scale: 1.08,
+        speed: 1.12,
+        isOrbital: true,
       },
       {
         title: '03',
         sub: 'APEX LAB',
-        accentColor: '#C9B47D',
-        bgColor1: '#1F1B12',
-        bgColor2: '#0A0906',
-        textColor: '#DFC692',
-        xFrac: -0.62,
-        yFrac: 0.04,
-        z: 1.3,
-        scale: 0.96,
-        speed: 0.92,
+        accentColor: '#10B981',
+        bgColor1: '#065F46',
+        bgColor2: '#02231A',
+        textColor: '#6EE7B7',
+        xFrac: -0.7,
+        yFrac: 0.02,
+        z: 1.2,
+        scale: 1.02,
+        speed: 0.94,
+      },
+      {
+        title: 'REACT',
+        sub: '3D UI',
+        accentColor: '#38BDF8',
+        bgColor1: '#0E557D',
+        bgColor2: '#041C2C',
+        textColor: '#7DD3FC',
+        xFrac: 0.7,
+        yFrac: -0.02,
+        z: 1.35,
+        scale: 1.04,
+        speed: 1.06,
+        isAtom: true,
       },
       {
         title: 'LIVE',
         sub: 'VERCEL',
-        accentColor: '#D4C3A3',
-        bgColor1: '#222226',
-        bgColor2: '#09090B',
-        textColor: '#F3E9DF',
-        xFrac: 0.62,
-        yFrac: -0.06,
-        z: 1.1,
-        scale: 0.98,
-        speed: 1.05,
-        hasRing: true,
-      },
-      {
-        title: 'UI',
-        sub: 'REACT 3D',
-        accentColor: '#C9B47D',
-        bgColor1: '#262014',
-        bgColor2: '#0B0A07',
-        textColor: '#F5E8C7',
-        xFrac: -0.58,
-        yFrac: -0.66,
-        z: 0.9,
-        scale: 0.95,
-        speed: 0.96,
+        accentColor: '#60A5FA',
+        bgColor1: '#1E3A8A',
+        bgColor2: '#091334',
+        textColor: '#DBEAFE',
+        xFrac: -0.66,
+        yFrac: -0.68,
+        z: 1.0,
+        scale: 1.02,
+        speed: 0.98,
       },
       {
         title: 'AI',
-        sub: 'BUILD',
-        accentColor: '#DFC692',
-        bgColor1: '#1D1A14',
-        bgColor2: '#090806',
-        textColor: '#C9B47D',
-        xFrac: 0.6,
-        yFrac: -0.64,
-        z: 1.1,
-        scale: 1.0,
-        speed: 1.02,
+        sub: 'SYSTEMS',
+        accentColor: '#C084FC',
+        bgColor1: '#5B21B6',
+        bgColor2: '#1E0B44',
+        textColor: '#EDE9FE',
+        xFrac: 0.66,
+        yFrac: -0.66,
+        z: 1.15,
+        scale: 1.06,
+        speed: 1.08,
+        isOrbital: true,
       },
     ];
 
@@ -220,22 +230,22 @@ export default function ProjectsCanvas3D({ containerRef }) {
 
     itemsConfig.forEach((cfg) => {
       const group = new THREE.Group();
-      const bx = cfg.xFrac * Math.max(3.6, initialBounds.halfW - 1.4);
-      const by = cfg.yFrac * Math.max(3.4, initialBounds.halfH - 1.3);
+      const bx = cfg.xFrac * Math.max(3.4, initialBounds.halfW - 1.35);
+      const by = cfg.yFrac * Math.max(3.4, initialBounds.halfH - 1.35);
       group.position.set(bx, by, cfg.z);
 
       const texture = createBadgeTexture(cfg);
 
       const frontMat = new THREE.MeshStandardMaterial({
         map: texture,
-        metalness: 0.82,
-        roughness: 0.22,
+        metalness: 0.78,
+        roughness: 0.2,
       });
       disposableMaterials.push(frontMat);
 
       const bodyMat = new THREE.MeshStandardMaterial({
         color: new THREE.Color(cfg.bgColor2),
-        metalness: 0.88,
+        metalness: 0.85,
         roughness: 0.32,
       });
       disposableMaterials.push(bodyMat);
@@ -253,23 +263,41 @@ export default function ProjectsCanvas3D({ containerRef }) {
       const edgeMat = new THREE.LineBasicMaterial({
         color: new THREE.Color(cfg.accentColor),
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.82,
       });
       disposableMaterials.push(edgeMat);
       group.add(new THREE.LineSegments(sharedEdgeGeo, edgeMat));
 
-      if (cfg.hasRing && sharedRingGeo) {
+      if (cfg.isAtom && sharedRingGeo) {
         const ringMat = new THREE.MeshBasicMaterial({
-          color: 0xc9b47d,
+          color: 0x38bdf8,
           wireframe: true,
           transparent: true,
-          opacity: 0.38,
+          opacity: 0.45,
         });
         disposableMaterials.push(ringMat);
-        const ring = new THREE.Mesh(sharedRingGeo, ringMat);
-        ring.rotation.x = Math.PI / 3;
-        group.add(ring);
-        group.userData.ring = ring;
+        const r1 = new THREE.Mesh(sharedRingGeo, ringMat);
+        r1.rotation.x = Math.PI / 3;
+        const r2 = new THREE.Mesh(sharedRingGeo, ringMat);
+        r2.rotation.y = Math.PI / 3;
+        const r3 = new THREE.Mesh(sharedRingGeo, ringMat);
+        r3.rotation.z = Math.PI / 4;
+        group.add(r1, r2, r3);
+        group.userData.rings = [r1, r2, r3];
+      } else if (cfg.isOrbital && sharedRingGeo) {
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(cfg.accentColor),
+          wireframe: true,
+          transparent: true,
+          opacity: 0.42,
+        });
+        disposableMaterials.push(ringMat);
+        const r1 = new THREE.Mesh(sharedRingGeo, ringMat);
+        r1.rotation.x = Math.PI / 2.6;
+        const r2 = new THREE.Mesh(sharedRingGeo, ringMat);
+        r2.rotation.y = Math.PI / 3;
+        group.add(r1, r2);
+        group.userData.rings = [r1, r2];
       }
 
       group.scale.setScalar(cfg.scale);
@@ -284,26 +312,65 @@ export default function ProjectsCanvas3D({ containerRef }) {
       });
     });
 
-    // --- Subtle Golden Stardust Micro-Particles Across Section ---
-    const particleCount = isMobile ? 12 : 26;
+    // --- Two Sculpted 3D Wireframe Polyhedron Gyroscopes in Deep Background ---
+    const crystals = [];
+    const crystalSpecs = [
+      { yFrac: 0.34, z: -2.5, color: 0xc9b47d, scale: 1.35, speed: 0.35 },
+      { yFrac: -0.34, z: -2.8, color: 0x38bdf8, scale: 1.25, speed: -0.3 },
+    ];
+
+    crystalSpecs.forEach((spec) => {
+      const cGroup = new THREE.Group();
+      const cLineMat = new THREE.LineBasicMaterial({
+        color: spec.color,
+        transparent: true,
+        opacity: 0.24,
+      });
+      disposableMaterials.push(cLineMat);
+
+      const wireframe = new THREE.LineSegments(crystalEdgeGeo, cLineMat);
+      cGroup.add(wireframe);
+
+      if (sharedRingGeo) {
+        const orbitMat = new THREE.MeshBasicMaterial({
+          color: spec.color,
+          transparent: true,
+          opacity: 0.18,
+          wireframe: true,
+        });
+        disposableMaterials.push(orbitMat);
+        const orbit = new THREE.Mesh(sharedRingGeo, orbitMat);
+        orbit.scale.setScalar(1.9);
+        orbit.rotation.x = Math.PI / 2.4;
+        cGroup.add(orbit);
+      }
+
+      cGroup.position.set(0, spec.yFrac * Math.max(3.4, initialBounds.halfH - 1.35), spec.z);
+      cGroup.scale.setScalar(spec.scale);
+      scene.add(cGroup);
+      crystals.push({ group: cGroup, spec });
+    });
+
+    // --- 38 Luminous Champagne & Cyan Stardust Micro-Particles ---
+    const particleCount = isMobile ? 16 : 38;
     const particles = [];
-    const goldTones = [0xc9b47d, 0xdfc692, 0xf5e8c7, 0x9e8b57];
+    const particlePalette = [0xc9b47d, 0xdfc692, 0x38bdf8, 0xf5e8c7, 0xf472b6];
 
     for (let i = 0; i < particleCount; i++) {
       const pMat = new THREE.MeshBasicMaterial({
-        color: goldTones[i % goldTones.length],
+        color: particlePalette[i % particlePalette.length],
         transparent: true,
-        opacity: 0.25 + Math.random() * 0.35,
+        opacity: 0.3 + Math.random() * 0.4,
       });
       disposableMaterials.push(pMat);
 
       const pMesh = new THREE.Mesh(particleGeo, pMat);
-      const pScale = 0.035 + Math.random() * 0.055;
+      const pScale = 0.04 + Math.random() * 0.065;
       pMesh.scale.setScalar(pScale);
 
-      const px = (Math.random() - 0.5) * Math.max(6, initialBounds.halfW * 1.5);
-      const py = (Math.random() - 0.5) * Math.max(6, initialBounds.halfH * 1.5);
-      const pz = -1 + Math.random() * 3.5;
+      const px = (Math.random() - 0.5) * Math.max(6, initialBounds.halfW * 1.65);
+      const py = (Math.random() - 0.5) * Math.max(6, initialBounds.halfH * 1.65);
+      const pz = -1.5 + Math.random() * 4.5;
 
       pMesh.position.set(px, py, pz);
       scene.add(pMesh);
@@ -313,7 +380,7 @@ export default function ProjectsCanvas3D({ containerRef }) {
         baseX: px,
         baseY: py,
         baseZ: pz,
-        speed: 0.4 + Math.random() * 0.6,
+        speed: 0.45 + Math.random() * 0.7,
         phase: Math.random() * Math.PI * 2,
       });
     }
@@ -369,28 +436,27 @@ export default function ProjectsCanvas3D({ containerRef }) {
       const elapsed = clock.getElapsedTime();
 
       if (isInside && !isMobile) {
-        hoverWeight += (1 - hoverWeight) * 0.14;
+        hoverWeight += (1 - hoverWeight) * 0.16;
       } else {
         hoverWeight += (0 - hoverWeight) * 0.1;
       }
 
-      mousePos.x += (targetMousePos.x - mousePos.x) * 0.18;
-      mousePos.y += (targetMousePos.y - mousePos.y) * 0.18;
+      mousePos.x += (targetMousePos.x - mousePos.x) * 0.2;
+      mousePos.y += (targetMousePos.y - mousePos.y) * 0.2;
 
       if (cursorLight) {
         if (hoverWeight > 0.01) {
           cursorLight.position.x = mousePos.x * 8;
           cursorLight.position.y = mousePos.y * 5;
           cursorLight.position.z = 6;
-          cursorLight.intensity = 3.2 * hoverWeight;
+          cursorLight.intensity = 3.8 * hoverWeight;
         } else {
           cursorLight.intensity = 0;
         }
       }
 
-      // Gentle camera parallax so edge cubes stay inside view
-      const targetCamX = mousePos.x * 0.9 * hoverWeight;
-      const targetCamY = mousePos.y * 0.8 * hoverWeight;
+      const targetCamX = mousePos.x * 0.85 * hoverWeight;
+      const targetCamY = mousePos.y * 0.75 * hoverWeight;
       camera.position.x += (targetCamX - camera.position.x) * 0.12;
       camera.position.y += (targetCamY - camera.position.y) * 0.12;
       camera.lookAt(0, 0, 0);
@@ -398,28 +464,28 @@ export default function ProjectsCanvas3D({ containerRef }) {
       meshesData.forEach((item) => {
         const { group, basePos, speed, phase } = item;
 
-        const floatY = Math.sin(elapsed * 1.2 * speed + phase) * 0.28;
-        const floatX = Math.cos(elapsed * 0.85 * speed + phase) * 0.18;
-        const idleRotX = Math.sin(elapsed * 0.6 * speed + phase) * 0.2;
-        const idleRotY = Math.cos(elapsed * 0.7 * speed + phase) * 0.26;
+        const floatY = Math.sin(elapsed * 1.3 * speed + phase) * 0.32;
+        const floatX = Math.cos(elapsed * 0.9 * speed + phase) * 0.2;
+        const idleRotX = Math.sin(elapsed * 0.65 * speed + phase) * 0.22;
+        const idleRotY = Math.cos(elapsed * 0.75 * speed + phase) * 0.28;
 
         if (hoverWeight > 0.01) {
           const dx = group.position.x - mousePos.x * 6;
           const dy = group.position.y - mousePos.y * 5;
           const distSq = dx * dx + dy * dy;
-          const repelFactor = Math.max(0, 2.0 - Math.sqrt(distSq)) * 0.22;
+          const repelFactor = Math.max(0, 2.1 - Math.sqrt(distSq)) * 0.24;
 
           const targetPosX = basePos.x + floatX + dx * repelFactor * hoverWeight;
           const targetPosY = basePos.y + floatY + dy * repelFactor * hoverWeight;
 
-          group.position.x += (targetPosX - group.position.x) * 0.14;
-          group.position.y += (targetPosY - group.position.y) * 0.14;
+          group.position.x += (targetPosX - group.position.x) * 0.15;
+          group.position.y += (targetPosY - group.position.y) * 0.15;
 
-          const targetRotX = idleRotX + mousePos.y * 0.55 * hoverWeight;
-          const targetRotY = idleRotY + mousePos.x * 0.65 * hoverWeight;
+          const targetRotX = idleRotX + mousePos.y * 0.65 * hoverWeight;
+          const targetRotY = idleRotY + mousePos.x * 0.75 * hoverWeight;
 
-          group.rotation.x += (targetRotX - group.rotation.x) * 0.14;
-          group.rotation.y += (targetRotY - group.rotation.y) * 0.14;
+          group.rotation.x += (targetRotX - group.rotation.x) * 0.15;
+          group.rotation.y += (targetRotY - group.rotation.y) * 0.15;
         } else {
           group.position.x += (basePos.x + floatX - group.position.x) * 0.08;
           group.position.y += (basePos.y + floatY - group.position.y) * 0.08;
@@ -427,15 +493,22 @@ export default function ProjectsCanvas3D({ containerRef }) {
           group.rotation.y += (idleRotY - group.rotation.y) * 0.08;
         }
 
-        if (group.userData.ring) {
-          group.userData.ring.rotation.z += 0.015;
-          group.userData.ring.rotation.y += 0.01;
+        if (group.userData.rings) {
+          group.userData.rings.forEach((ring, idx) => {
+            ring.rotation.z += 0.018 * (idx + 1) * 0.6;
+            ring.rotation.x += 0.012;
+          });
         }
       });
 
+      crystals.forEach(({ group, spec }) => {
+        group.rotation.y = elapsed * spec.speed + mousePos.x * 0.45 * hoverWeight;
+        group.rotation.x = Math.sin(elapsed * 0.4) * 0.35 - mousePos.y * 0.35 * hoverWeight;
+      });
+
       particles.forEach((p) => {
-        p.mesh.position.y = p.baseY + Math.sin(elapsed * p.speed + p.phase) * 0.35;
-        p.mesh.position.x = p.baseX + Math.cos(elapsed * p.speed * 0.7 + p.phase) * 0.25;
+        p.mesh.position.y = p.baseY + Math.sin(elapsed * p.speed + p.phase) * 0.4;
+        p.mesh.position.x = p.baseX + Math.cos(elapsed * p.speed * 0.7 + p.phase) * 0.28;
       });
 
       renderer.render(scene, camera);
@@ -490,11 +563,13 @@ export default function ProjectsCanvas3D({ containerRef }) {
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
 
-      // Re-clamp cube base positions inside visible viewport bounds
       const bounds = getVisibleHalfBounds(aspect);
       meshesData.forEach((item) => {
-        item.basePos.x = item.cfg.xFrac * Math.max(3.6, bounds.halfW - 1.4);
-        item.basePos.y = item.cfg.yFrac * Math.max(3.4, bounds.halfH - 1.3);
+        item.basePos.x = item.cfg.xFrac * Math.max(3.4, bounds.halfW - 1.35);
+        item.basePos.y = item.cfg.yFrac * Math.max(3.4, bounds.halfH - 1.35);
+      });
+      crystals.forEach(({ group, spec }) => {
+        group.position.y = spec.yFrac * Math.max(3.4, bounds.halfH - 1.35);
       });
 
       updateCachedRect();
@@ -513,6 +588,8 @@ export default function ProjectsCanvas3D({ containerRef }) {
 
       sharedBoxGeo.dispose();
       sharedEdgeGeo.dispose();
+      crystalGeo.dispose();
+      crystalEdgeGeo.dispose();
       if (sharedRingGeo) sharedRingGeo.dispose();
       particleGeo.dispose();
       disposableTextures.forEach((t) => t.dispose());
