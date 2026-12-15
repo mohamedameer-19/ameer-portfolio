@@ -187,7 +187,7 @@ export default function Hero({ isLoaded = false }) {
         const waveRing = Math.exp(-Math.pow(distFromRipple - rippleRadius, 2) / 1.1);
         const shockBoost = Math.min(1, waveRing * 1.25 * rippleEnergy);
 
-        // Continuous subtle breathing wave + full gold sweep across each letter
+        // Continuous subtle breathing wave + full mid-gold shimmer across each letter
         const idleBreath = Math.sin(time * 2.0 + i * 0.6) * 4.5 * (1 - hoverIntensity * 0.4);
         const sweepDist = i - ambientSweepPos;
         const ambientShimmer = Math.exp(-(sweepDist * sweepDist) / 1.35) * (1 - hoverIntensity * 0.5);
@@ -196,7 +196,7 @@ export default function Hero({ isLoaded = false }) {
         charLift[i] += (targetLift - charLift[i]) * 0.16;
 
         const targetGold = Math.min(1, Math.max(magneticWeight, shockBoost, ambientShimmer));
-        charGold[i] += (targetGold - charGold[i]) * 0.22;
+        charGold[i] += (targetGold - charGold[i]) * 0.2;
         const goldAmt = charGold[i] > 0.96 ? 1 : charGold[i] < 0.02 ? 0 : charGold[i];
 
         const liftY = (-charLift[i]).toFixed(2);
@@ -342,7 +342,7 @@ export default function Hero({ isLoaded = false }) {
                     className="absolute inset-0 pointer-events-none select-none"
                     style={{
                       color: 'transparent',
-                      WebkitTextStroke: '1.5px rgba(155, 116, 25, 0.78)',
+                      WebkitTextStroke: '1.5px rgba(158, 139, 87, 0.85)',
                       textShadow: 'none',
                       opacity: 0,
                       willChange: 'transform, opacity',
@@ -365,7 +365,7 @@ export default function Hero({ isLoaded = false }) {
                     {char}
                   </span>
 
-                  {/* Full-Coverage Liquid Metallic Gold Overlay */}
+                  {/* Full-Letter Signature Mid-Gold Overlay (#D4C3A3 -> #C9B47D -> #9E8B57) */}
                   <span
                     ref={(el) => {
                       goldRefs.current[index] = el;
@@ -373,7 +373,7 @@ export default function Hero({ isLoaded = false }) {
                     aria-hidden="true"
                     className="absolute inset-0 z-20 pointer-events-none select-none"
                     style={{
-                      backgroundImage: 'linear-gradient(135deg, #E5BC50 0%, #C99E32 48%, #9B7419 100%)',
+                      backgroundImage: 'linear-gradient(135deg, #D4C3A3 0%, #C9B47D 50%, #9E8B57 100%)',
                       WebkitBackgroundClip: 'text',
                       backgroundClip: 'text',
                       WebkitTextFillColor: 'transparent',
