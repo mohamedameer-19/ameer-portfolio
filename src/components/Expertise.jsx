@@ -99,9 +99,9 @@ export default function Expertise() {
             </div>
           </div>
 
-          {/* Right Column: Interactive 3D Service Cards */}
+          {/* Right Column: Compact Interactive 3D Service Cards */}
           <div className="lg:col-span-7 pointer-events-auto">
-            <div className="space-y-4">
+            <div className="space-y-3 max-w-xl lg:ml-auto">
               {services.map((service) => {
                 const Icon = service.icon;
 
@@ -111,27 +111,27 @@ export default function Expertise() {
                     maxTilt={6}
                     perspective={900}
                     scale={1.02}
-                    className="p-5 sm:p-6 rounded-2xl bg-[#0c0c0c]/95 border border-white/10 hover:border-[#C9B47D]/60 hover:bg-[#121212] transition-colors cursor-pointer shadow-lg hover:shadow-[0_15px_40px_rgba(201,180,125,0.16)]"
+                    className="group p-3.5 sm:p-4 rounded-xl bg-[#0c0c0c]/95 border border-white/10 hover:border-[#C9B47D]/60 hover:bg-[#121212] transition-colors cursor-pointer shadow-lg hover:shadow-[0_15px_40px_rgba(201,180,125,0.16)]"
                   >
                     <div className="flex items-start justify-between" style={{ transformStyle: 'preserve-3d' }}>
-                      <div className="flex items-start space-x-4 sm:space-x-5" style={{ transformStyle: 'preserve-3d' }}>
+                      <div className="flex items-start space-x-3 sm:space-x-4" style={{ transformStyle: 'preserve-3d' }}>
                         <span
-                          className="font-mono text-sm tracking-widest text-neutral-500 group-hover:text-[#C9B47D] transition-colors mt-1 font-bold"
+                          className="font-mono text-xs tracking-widest text-neutral-500 group-hover:text-[#C9B47D] transition-colors mt-1 font-bold"
                           style={{ transform: 'translateZ(18px)' }}
                         >
                           {service.id}
                         </span>
 
                         <div
-                          className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-neutral-300 group-hover:border-[#C9B47D] group-hover:text-[#C9B47D] group-hover:scale-110 transition-all shrink-0"
+                          className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-neutral-300 group-hover:border-[#C9B47D] group-hover:text-[#C9B47D] group-hover:scale-110 transition-all shrink-0"
                           style={{ transform: 'translateZ(26px)' }}
                         >
-                          <Icon className="w-5 h-5" />
+                          <Icon className="w-4 h-4" />
                         </div>
 
                         <div style={{ transformStyle: 'preserve-3d' }}>
                           <h3
-                            className="font-condensed text-2xl sm:text-3xl font-bold tracking-tight text-white group-hover:text-[#C9B47D] transition-colors"
+                            className="font-condensed text-xl sm:text-2xl font-bold tracking-tight text-white group-hover:text-[#C9B47D] transition-colors"
                             style={{
                               transform: 'translateZ(30px)',
                               textShadow: '0 2px 10px rgba(0,0,0,0.5)',
@@ -140,17 +140,17 @@ export default function Expertise() {
                             {service.title}
                           </h3>
                           <p
-                            className="text-xs sm:text-sm font-light text-neutral-400 group-hover:text-neutral-200 transition-colors mt-1.5 max-w-lg leading-relaxed"
+                            className="text-xs font-light text-neutral-400 group-hover:text-neutral-200 transition-colors mt-1 max-w-md leading-snug"
                             style={{ transform: 'translateZ(16px)' }}
                           >
                             {service.desc}
                           </p>
                           {/* Skill Tags */}
-                          <div className="flex flex-wrap gap-1.5 mt-3" style={{ transform: 'translateZ(20px)' }}>
+                          <div className="flex flex-wrap gap-1.5 mt-2.5" style={{ transform: 'translateZ(20px)' }}>
                             {service.skills.map((skill) => (
                               <span
                                 key={skill}
-                                className="px-2.5 py-0.5 rounded-full text-[11px] font-mono tracking-wider bg-white/5 border border-white/10 text-neutral-300 group-hover:border-[#C9B47D]/50 group-hover:text-[#C9B47D] transition-colors"
+                                className="px-2 py-0.5 rounded-full text-[10px] font-mono tracking-wider bg-white/5 border border-white/10 text-neutral-300 group-hover:border-[#C9B47D]/50 group-hover:text-[#C9B47D] transition-colors"
                               >
                                 {skill}
                               </span>
@@ -160,10 +160,10 @@ export default function Expertise() {
                       </div>
 
                       <div
-                        className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-neutral-400 group-hover:border-[#C9B47D] group-hover:bg-[#C9B47D] group-hover:text-black group-hover:rotate-45 transition-all duration-200 shrink-0 ml-3"
+                        className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-neutral-400 group-hover:border-[#C9B47D] group-hover:bg-[#C9B47D] group-hover:text-black group-hover:rotate-45 transition-all duration-200 shrink-0 ml-3"
                         style={{ transform: 'translateZ(34px)' }}
                       >
-                        <ArrowUpRight className="w-4 h-4 stroke-[2]" />
+                        <ArrowUpRight className="w-3.5 h-3.5 stroke-[2]" />
                       </div>
                     </div>
                   </Interactive3DCard>
