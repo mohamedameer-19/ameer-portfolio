@@ -6,13 +6,11 @@ export default function Hero({ isLoaded = false }) {
   const creativeRef = useRef(null);
   const developerRef = useRef(null);
   const visualsRef = useRef(null);
-  const filterRef = useRef(null);
-  const dispMapRef = useRef(null);
+  const glowRef = useRef(null);
   const letterRefs = useRef([]);
   const goldRefs = useRef([]);
   const outlineRefs = useRef([]);
 
-  const [isCreativeHovered, setIsCreativeHovered] = useState(false);
   const [hasEntered, setHasEntered] = useState(false);
 
   const creativeChars = ['C', 'R', 'E', 'A', 'T', 'I', 'V', 'E'];
@@ -40,8 +38,7 @@ export default function Hero({ isLoaded = false }) {
     const creative = creativeRef.current;
     const developer = developerRef.current;
     const visuals = visualsRef.current;
-    const dispMap = dispMapRef.current;
-    const filter = filterRef.current;
+    const glow = glowRef.current;
     if (!hero || !creative) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -54,17 +51,9 @@ export default function Hero({ isLoaded = false }) {
     let targetMouseX = 0;
     let targetMouseY = 0;
 
-    // CREATIVE Directional Shake & 3D Spatial State
-    let prevX = null;
-    let velX = 0;
-    let targetVelX = 0;
-    let shakeOffset = 0;
-    let currentSkew = 0;
-    let currentTranslateX = 0;
+    // CREATIVE 3D Spatial & Magnetic Letter State
     let currentZ = 0;
     let currentScale = 1;
-    let dispScale = 0;
-    let wavePhase = 0;
     let isOverCreative = false;
 
     // Per-letter magnetic cursor position (normalized 0..7 across letters) & click ripple
@@ -94,14 +83,9 @@ export default function Hero({ isLoaded = false }) {
       targetCharIndex = ratio * 7;
     };
 
-    // CREATIVE Directional Shake & Magnetic Letter Focus
     const handleCreativeMouseEnter = (e) => {
       if (!canHover) return;
       isOverCreative = true;
-      setIsCreativeHovered(true);
-      prevX = e.clientX;
-      targetVelX = 0;
-      velX = 0;
       updateCharPointer(e.clientX);
     };
 
@@ -109,27 +93,10 @@ export default function Hero({ isLoaded = false }) {
       if (!canHover) return;
       isOverCreative = true;
       updateCharPointer(e.clientX);
-      const currentX = e.clientX;
-      let dx = 0;
-
-      if (prevX !== null) {
-        dx = currentX - prevX;
-      } else if (e.movementX !== undefined) {
-        dx = e.movementX;
-      }
-      prevX = currentX;
-
-      // Slow, luxurious momentum transfer
-      if (Math.abs(dx) > 0.1) {
-        targetVelX = Math.max(-26, Math.min(26, dx * 1.4));
-      }
     };
 
     const handleCreativeMouseLeave = () => {
       isOverCreative = false;
-      prevX = null;
-      targetVelX = 0;
-      setIsCreativeHovered(false);
     };
 
     const handleCreativeClick = (e) => {
@@ -155,21 +122,14 @@ export default function Hero({ isLoaded = false }) {
 
     const renderLoop = () => {
       animId = requestAnimationFrame(renderLoop);
-      time += 0.022; // Slow, graceful time progression
+      time += 0.022;
 
       // Smooth hero mouse interpolation for 3D parallax
-      mouseX += (targetMouseX - mouseX) * 0.065;
-      mouseY += (targetMouseY - mouseY) * 0.065;
+      mouseX += (targetMouseX - mouseX) * 0.07;
+      mouseY += (targetMouseY - mouseY) * 0.07;
 
-      const rotX = mouseY * 4.8; // degrees
-      const rotY = mouseX * 5.8; // degrees
-
-      // Smooth creative velocity with soft viscous damping
-      velX += (targetVelX - velX) * 0.08;
-      targetVelX *= 0.94; // Slow decay for lingering momentum
-
-      // Shake offset follows velocity smoothly
-      shakeOffset += (velX * 0.9 - shakeOffset) * 0.095;
+      const rotX = mouseY * 5.2;
+      const rotY = mouseX * 6.4;
 
       // Smooth per-letter magnetic cursor & hover intensity
       currentCharIndex += (targetCharIndex - currentCharIndex) * 0.16;
@@ -177,57 +137,38 @@ export default function Hero({ isLoaded = false }) {
 
       // Expand & decay click shockwave ripple across the 8 letters
       if (rippleEnergy > 0.005) {
-        rippleRadius += 0.24;
+        rippleRadius += 0.25;
         rippleEnergy *= 0.945;
       } else {
         rippleEnergy = 0;
       }
 
-      // Smooth Z elevation and scale on hover for tactile 3D depth
-      const targetZ = isOverCreative ? 46 : 0;
-      const targetScale = isOverCreative ? 1.025 : 1.0;
-      currentZ += (targetZ - currentZ) * 0.08;
-      currentScale += (targetScale - currentScale) * 0.08;
+      // Smooth Z elevation and scale on hover
+      const targetZ = isOverCreative ? 38 : 0;
+      const targetScale = isOverCreative ? 1.02 : 1.0;
+      currentZ += (targetZ - currentZ) * 0.09;
+      currentScale += (targetScale - currentScale) * 0.09;
 
-      if (isOverCreative) {
-        // Slow, attractive undulating liquid wave (slow 4.2 rad/s frequency)
-        const slowOscillation = Math.sin(time * 4.2) * (Math.abs(shakeOffset) * 0.38 + 3.2);
-
-        // Directional shake: moves in direction of cursor with slow wave
-        currentTranslateX = Math.max(-28, Math.min(28, shakeOffset + slowOscillation * (velX < 0 ? -1 : 1)));
-
-        // Elegant directional 3D tilt & gentle sway
-        const slowSway = Math.sin(time * 2.8) * 1.1;
-        const directionalSkew = Math.max(-6.5, Math.min(6.5, velX * 0.24));
-        currentSkew = directionalSkew + slowSway;
-
-        // Wave phase propagation (slow liquid ripple)
-        wavePhase += (velX < 0 ? -0.04 : velX > 0 ? 0.04 : 0.018);
-
-        // Smooth displacement scale (10 to 18) so letter silhouettes stay crisp
-        const targetDisp = Math.min(18, 10 + Math.abs(velX) * 0.35);
-        dispScale += (targetDisp - dispScale) * 0.1;
-      } else {
-        shakeOffset *= 0.91;
-        currentSkew *= 0.91;
-        currentTranslateX = shakeOffset;
-        dispScale *= 0.88;
-      }
-
-      // Apply 3D Transform to CREATIVE with perspective, Z-elevation, tilt, and slow shake
-      const posX = (currentTranslateX + mouseX * 10).toFixed(2);
-      const posY = (-mouseY * 8).toFixed(2);
+      // Clean 3D Perspective Transform on CREATIVE (zero jerky skew/warp)
+      const posX = (mouseX * 12).toFixed(2);
+      const posY = (-mouseY * 9).toFixed(2);
       const posZ = currentZ.toFixed(1);
       const rX = (rotX * 0.6).toFixed(2);
       const rY = (rotY * 0.6).toFixed(2);
-      const sX = currentSkew.toFixed(2);
       const scaleStr = currentScale.toFixed(3);
 
-      creative.style.transform = `perspective(1100px) rotateX(${rX}deg) rotateY(${rY}deg) translate3d(${posX}px, ${posY}px, ${posZ}px) skewX(${sX}deg) scale3d(${scaleStr}, ${scaleStr}, 1)`;
+      creative.style.transform = `perspective(1100px) rotateX(${rX}deg) rotateY(${rY}deg) translate3d(${posX}px, ${posY}px, ${posZ}px) scale3d(${scaleStr}, ${scaleStr}, 1)`;
 
-      // Update individual letters: magnetic 3D rise + click ripple + champagne gold sheen
-      // Also runs a subtle periodic light sweep across letters at rest
-      const ambientSweepPos = ((time * 1.15) % 14) - 3;
+      // Ambient warm Champagne Gold spotlight halo tracking the cursor behind CREATIVE
+      if (glow) {
+        const glowPercentX = -50 + ((currentCharIndex / 7) - 0.5) * 65;
+        const glowOffsetY = (-mouseY * 14).toFixed(1);
+        glow.style.transform = `translate3d(${glowPercentX.toFixed(2)}%, calc(-50% + ${glowOffsetY}px), -20px) scale(${(0.95 + hoverIntensity * 0.25 + rippleEnergy * 0.2).toFixed(3)})`;
+        glow.style.opacity = (0.32 + hoverIntensity * 0.48 + rippleEnergy * 0.2).toFixed(3);
+      }
+
+      // Update individual letters: idle breathing wave + ambient gold sweep + hover magnetic lift + click ripple
+      const ambientSweepPos = ((time * 1.4) % 13) - 2.5;
 
       for (let i = 0; i < 8; i++) {
         const letterEl = letterRefs.current[i];
@@ -244,24 +185,22 @@ export default function Hero({ isLoaded = false }) {
         const waveRing = Math.exp(-Math.pow(distFromRipple - rippleRadius, 2) / 1.1);
         const shockBoost = waveRing * rippleEnergy;
 
-        // Subtle periodic sheen when idle
+        // Continuous subtle breathing wave + periodic Champagne Gold shimmer even at rest
+        const idleBreath = Math.sin(time * 2.0 + i * 0.6) * 4.5 * (1 - hoverIntensity * 0.4);
         const sweepDist = i - ambientSweepPos;
-        const ambientShimmer = Math.exp(-(sweepDist * sweepDist) / 1.8) * 0.24 * (1 - hoverIntensity * 0.7);
+        const ambientShimmer = Math.exp(-(sweepDist * sweepDist) / 1.6) * 0.58 * (1 - hoverIntensity * 0.5);
 
-        // Harmonic subtle float per letter when hovered
-        const harmonicFloat = Math.sin(time * 3.4 + i * 0.65) * 3.5 * hoverIntensity;
+        const targetLift = idleBreath + magneticWeight * 18 + shockBoost * 26;
+        charLift[i] += (targetLift - charLift[i]) * 0.16;
 
-        const targetLift = magneticWeight * 16 + shockBoost * 24 + harmonicFloat;
-        charLift[i] += (targetLift - charLift[i]) * 0.18;
-
-        const targetGold = Math.min(0.95, magneticWeight * 0.9 + shockBoost * 0.95 + ambientShimmer);
-        charGold[i] += (targetGold - charGold[i]) * 0.16;
+        const targetGold = Math.min(0.95, magneticWeight * 0.92 + shockBoost * 0.95 + ambientShimmer);
+        charGold[i] += (targetGold - charGold[i]) * 0.14;
 
         const liftY = (-charLift[i]).toFixed(2);
-        const liftZ = (charLift[i] * 1.8).toFixed(1);
+        const liftZ = (Math.max(0, charLift[i]) * 1.8).toFixed(1);
         const charRotY = (Math.max(-14, Math.min(14, distFromCursor * -5.5)) * hoverIntensity).toFixed(2);
-        const charRotX = (magneticWeight * 7 + shockBoost * 10).toFixed(2);
-        const charScale = (1 + magneticWeight * 0.055 + shockBoost * 0.08).toFixed(3);
+        const charRotX = (magneticWeight * 8 + shockBoost * 11).toFixed(2);
+        const charScale = (1 + magneticWeight * 0.065 + shockBoost * 0.09).toFixed(3);
 
         letterEl.style.transform = `translate3d(0, ${liftY}px, ${liftZ}px) rotateX(${charRotX}deg) rotateY(${charRotY}deg) scale3d(${charScale}, ${charScale}, 1)`;
 
@@ -270,21 +209,21 @@ export default function Hero({ isLoaded = false }) {
         }
 
         if (outlineEl) {
-          const depthFactor = Math.min(1, (magneticWeight + shockBoost) * 1.15);
-          const outX = (-4 * depthFactor - distFromCursor * 1.2 * hoverIntensity).toFixed(2);
-          const outY = (7 * depthFactor).toFixed(2);
+          const depthFactor = Math.min(1, 0.25 + (magneticWeight + shockBoost + ambientShimmer * 0.6));
+          const outX = (-3.5 * depthFactor - distFromCursor * 1.1 * hoverIntensity).toFixed(2);
+          const outY = (6.5 * depthFactor).toFixed(2);
           outlineEl.style.opacity = (depthFactor * 0.85).toFixed(3);
           outlineEl.style.transform = `translate3d(${outX}px, ${outY}px, -12px)`;
         }
       }
 
-      // Attractive 3D Spatial Depth Shadow reacting dynamically to mouse angle and elevation
-      const shadowFactor = currentZ / 46;
-      const shadowX = (-mouseX * 16 - currentTranslateX * 0.3).toFixed(1);
-      const shadowY = (mouseY * 12 + 14 + shadowFactor * 12).toFixed(1);
-      const shadowBlur = (24 + shadowFactor * 18 + Math.abs(mouseX) * 8).toFixed(1);
-      const shadowAlpha = (0.12 + shadowFactor * 0.12).toFixed(2);
-      const ambientAlpha = (0.05 + shadowFactor * 0.05).toFixed(2);
+      // Dynamic 3D Spatial Depth Shadow
+      const shadowFactor = currentZ / 38;
+      const shadowX = (-mouseX * 14).toFixed(1);
+      const shadowY = (mouseY * 10 + 14 + shadowFactor * 10).toFixed(1);
+      const shadowBlur = (24 + shadowFactor * 14 + Math.abs(mouseX) * 6).toFixed(1);
+      const shadowAlpha = (0.12 + shadowFactor * 0.1).toFixed(2);
+      const ambientAlpha = (0.05 + shadowFactor * 0.04).toFixed(2);
 
       creative.style.textShadow = `
         ${shadowX}px ${shadowY}px ${shadowBlur}px rgba(10, 10, 10, ${shadowAlpha}),
@@ -292,21 +231,7 @@ export default function Hero({ isLoaded = false }) {
         0 1px 3px rgba(0, 0, 0, 0.06)
       `;
 
-      // Update SVG Liquid Distortion filter
-      if (dispMap) {
-        if (dispScale > 0.3) {
-          dispMap.setAttribute('scale', dispScale.toFixed(1));
-        } else {
-          dispMap.setAttribute('scale', '0');
-        }
-      }
-      if (filter && isOverCreative) {
-        const freqX = (0.012 + Math.abs(velX) * 0.0002).toFixed(4);
-        const freqY = (0.048 + Math.sin(wavePhase) * 0.009).toFixed(4);
-        filter.setAttribute('baseFrequency', `${freqX} ${freqY}`);
-      }
-
-      // 3D Perspective Tilt on DEVELOPER with depth shadow (Mid layer - matching Video 00:15 - 00:23)
+      // 3D Perspective Tilt on DEVELOPER with depth shadow
       if (developer) {
         const devShadowX = (-mouseX * 8).toFixed(1);
         const devShadowY = (mouseY * 6 + 8).toFixed(1);
@@ -314,7 +239,7 @@ export default function Hero({ isLoaded = false }) {
         developer.style.transform = `perspective(900px) rotateX(${(rotX * 0.65).toFixed(2)}deg) rotateY(${(rotY * 0.65).toFixed(2)}deg) translate3d(${(mouseX * 11).toFixed(2)}px, ${(-mouseY * 9).toFixed(2)}px, 20px)`;
       }
 
-      // 3D Perspective Tilt on VISUALS • CODE • EXPERIENCE (Layer - matching Video 00:15 - 00:23)
+      // 3D Perspective Tilt on VISUALS • CODE • EXPERIENCE
       if (visuals) {
         visuals.style.transform = `perspective(900px) rotateX(${(rotX * 0.45).toFixed(2)}deg) rotateY(${(rotY * 0.45).toFixed(2)}deg) translate3d(${(mouseX * 7).toFixed(2)}px, ${(-mouseY * 5).toFixed(2)}px, 12px)`;
       }
@@ -349,38 +274,27 @@ export default function Hero({ isLoaded = false }) {
         transformStyle: 'preserve-3d',
       }}
     >
-      {/* SVG Liquid Distortion Filter for the directional shake effect */}
-      <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
-        <defs>
-          <filter id="heroLiquidWave" x="-20%" y="-20%" width="140%" height="140%">
-            <feTurbulence
-              ref={filterRef}
-              type="fractalNoise"
-              baseFrequency="0.012 0.048"
-              numOctaves="2"
-              result="noise"
-            />
-            <feDisplacementMap
-              ref={dispMapRef}
-              in="SourceGraphic"
-              in2="noise"
-              scale="0"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        </defs>
-      </svg>
-
-      {/* Main Centerpieces (Matching Video 00:15 - 00:29 & Image media_1793441417229.png) */}
+      {/* Main Centerpieces */}
       <div className="flex-1 flex flex-col items-center justify-center my-auto w-full max-w-7xl mx-auto text-center relative z-10" style={{ transformStyle: 'preserve-3d' }}>
-        {/* Massive CREATIVE with slow attractive 3D directional wave (Individual letter vertical rise wave matching Video 00:14 - 00:16) */}
+        {/* Warm Champagne Gold Ambient Spotlight Behind CREATIVE */}
+        <div
+          ref={glowRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 w-[55vw] max-w-[680px] h-[24vw] max-h-[280px] rounded-full blur-3xl"
+          style={{
+            background: 'radial-gradient(circle, rgba(201, 180, 125, 0.42) 0%, rgba(223, 198, 146, 0.16) 45%, transparent 75%)',
+            transform: 'translate3d(-50%, -50%, -20px)',
+            opacity: 0.32,
+            willChange: 'transform, opacity',
+          }}
+        />
+
+        {/* Massive CREATIVE with 3D magnetic wave, Champagne Gold sheen, and click ripple */}
         <div
           ref={creativeRef}
           className="w-full cursor-pointer select-none"
           style={{
-            filter: isCreativeHovered ? 'url(#heroLiquidWave)' : 'none',
-            willChange: 'transform, filter',
+            willChange: 'transform',
             transformStyle: 'preserve-3d',
             textShadow: '0 12px 28px rgba(10, 10, 10, 0.12)',
           }}
