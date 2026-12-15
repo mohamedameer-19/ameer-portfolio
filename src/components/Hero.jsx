@@ -68,12 +68,12 @@ export default function Hero({ isLoaded = false }) {
     const charLift = new Array(8).fill(0);
     const charGold = new Array(8).fill(0);
 
-    // Curated Mid-Gold + Complementary Luxury Accent Palettes
+    // Curated Mid-Gold + Royal Burgundy Luxury Accent Palettes (Default: Royal Burgundy)
     const palettes = [
       {
-        gradient: 'linear-gradient(135deg, #D4C3A3 0%, #C9B47D 38%, #B85D3B 72%, #8B2635 100%)',
-        stroke: '1.5px rgba(139, 38, 53, 0.72)',
-        glow: 'radial-gradient(circle, rgba(201, 180, 125, 0.45) 0%, rgba(184, 93, 59, 0.22) 48%, transparent 75%)',
+        gradient: 'linear-gradient(135deg, #D4C3A3 0%, #C9B47D 35%, #881337 72%, #4C0519 100%)',
+        stroke: '1.5px rgba(136, 19, 55, 0.72)',
+        glow: 'radial-gradient(circle, rgba(201, 180, 125, 0.45) 0%, rgba(136, 19, 55, 0.22) 48%, transparent 75%)',
       },
       {
         gradient: 'linear-gradient(135deg, #D4C3A3 0%, #C9B47D 38%, #0F766E 74%, #064E3B 100%)',
@@ -378,7 +378,7 @@ export default function Hero({ isLoaded = false }) {
                     className="absolute inset-0 pointer-events-none select-none"
                     style={{
                       color: 'transparent',
-                      WebkitTextStroke: '1.5px rgba(158, 139, 87, 0.85)',
+                      WebkitTextStroke: '1.5px rgba(136, 19, 55, 0.72)',
                       textShadow: 'none',
                       opacity: 0,
                       willChange: 'transform, opacity',
@@ -401,7 +401,7 @@ export default function Hero({ isLoaded = false }) {
                     {char}
                   </span>
 
-                  {/* Full-Letter Dual-Tone Mid-Gold & Complementary Accent Overlay */}
+                  {/* Full-Letter Dual-Tone Mid-Gold & Royal Burgundy Overlay */}
                   <span
                     ref={(el) => {
                       goldRefs.current[index] = el;
@@ -409,7 +409,7 @@ export default function Hero({ isLoaded = false }) {
                     aria-hidden="true"
                     className="absolute inset-0 z-20 pointer-events-none select-none"
                     style={{
-                      backgroundImage: 'linear-gradient(135deg, #D4C3A3 0%, #C9B47D 38%, #B85D3B 72%, #8B2635 100%)',
+                      backgroundImage: 'linear-gradient(135deg, #D4C3A3 0%, #C9B47D 35%, #881337 72%, #4C0519 100%)',
                       WebkitBackgroundClip: 'text',
                       backgroundClip: 'text',
                       WebkitTextFillColor: 'transparent',
