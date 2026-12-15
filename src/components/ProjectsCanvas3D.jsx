@@ -71,8 +71,139 @@ export default function ProjectsCanvas3D({ containerRef }) {
     const disposableTextures = [];
     const disposableMaterials = [];
 
-    // Pure glass & metallic gold tile texture (no text, clean luxury glass sheen)
-    const createGlassTileTexture = ({ bgColor1, bgColor2, borderColor }) => {
+    // Bespoke minimalist Champagne Gold vector emblems drawn cleanly inside each 3D glass tile
+    const drawEmblem = (ctx, kind, accent) => {
+      ctx.save();
+      ctx.strokeStyle = accent;
+      ctx.fillStyle = accent;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 14;
+
+      const cx = 256;
+      const cy = 228;
+
+      if (kind === 'pulse') {
+        // BloodConnect TN: Heart / Drop contour + ECG pulse wave
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + 72);
+        ctx.bezierCurveTo(cx - 95, cy + 12, cx - 95, cy - 68, cx - 44, cy - 68);
+        ctx.bezierCurveTo(cx - 16, cy - 68, cx, cy - 42, cx, cy - 42);
+        ctx.bezierCurveTo(cx, cy - 42, cx + 16, cy - 68, cx + 44, cy - 68);
+        ctx.bezierCurveTo(cx + 95, cy - 68, cx + 95, cy + 12, cx, cy + 72);
+        ctx.stroke();
+
+        ctx.lineWidth = 11;
+        ctx.beginPath();
+        ctx.moveTo(cx - 52, cy - 6);
+        ctx.lineTo(cx - 24, cy - 6);
+        ctx.lineTo(cx - 10, cy - 32);
+        ctx.lineTo(cx + 10, cy + 20);
+        ctx.lineTo(cx + 24, cy - 6);
+        ctx.lineTo(cx + 52, cy - 6);
+        ctx.stroke();
+      } else if (kind === 'calendar') {
+        // NovaCal: Academic Schedule Grid + Accent Spark
+        ctx.strokeRect(cx - 70, cy - 56, 140, 124);
+        ctx.beginPath();
+        ctx.moveTo(cx - 70, cy - 18);
+        ctx.lineTo(cx + 70, cy - 18);
+        ctx.moveTo(cx - 34, cy - 72);
+        ctx.lineTo(cx - 34, cy - 40);
+        ctx.moveTo(cx + 34, cy - 72);
+        ctx.lineTo(cx + 34, cy - 40);
+        ctx.stroke();
+
+        // Schedule grid dots inside frame
+        const dotCoords = [
+          [-34, 14], [0, 14], [34, 14],
+          [-34, 44], [0, 44], [34, 44],
+        ];
+        dotCoords.forEach(([dx, dy], idx) => {
+          ctx.beginPath();
+          ctx.arc(cx + dx, cy + dy, idx === 4 ? 10 : 7, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (kind === 'chart') {
+        // Apex Calculator: Analytics Bars + Rising Trend Arrow
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.moveTo(cx - 72, cy + 64);
+        ctx.lineTo(cx + 72, cy + 64);
+        ctx.stroke();
+
+        // Three bars
+        const bars = [
+          { x: cx - 50, h: 46 },
+          { x: cx - 12, h: 78 },
+          { x: cx + 26, h: 112 },
+        ];
+        bars.forEach((b, idx) => {
+          ctx.globalAlpha = idx === 2 ? 0.95 : 0.65;
+          ctx.fillRect(b.x, cy + 56 - b.h, 24, b.h);
+        });
+        ctx.globalAlpha = 1;
+
+        // Trend line above bars
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(cx - 56, cy - 2);
+        ctx.lineTo(cx - 8, cy - 34);
+        ctx.lineTo(cx + 52, cy - 74);
+        ctx.stroke();
+      } else if (kind === 'code') {
+        // Frontend Engineering: Sleek </> Brackets
+        ctx.lineWidth = 15;
+        ctx.beginPath();
+        ctx.moveTo(cx - 36, cy - 42);
+        ctx.lineTo(cx - 78, cy);
+        ctx.lineTo(cx - 36, cy + 42);
+
+        ctx.moveTo(cx + 36, cy - 42);
+        ctx.lineTo(cx + 78, cy);
+        ctx.lineTo(cx + 36, cy + 42);
+
+        ctx.moveTo(cx + 16, cy - 54);
+        ctx.lineTo(cx - 16, cy + 54);
+        ctx.stroke();
+      } else if (kind === 'vercel') {
+        // Live Deployment: Crisp Vercel-style Apex Prism + Orbital Ring
+        ctx.lineWidth = 13;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 64);
+        ctx.lineTo(cx + 68, cy + 54);
+        ctx.lineTo(cx - 68, cy + 54);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.globalAlpha = 0.28;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      } else if (kind === 'ai') {
+        // AI & Creative Systems: 4-Pointed Starburst + Inner Core
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 72);
+        ctx.quadraticCurveTo(cx + 10, cy - 10, cx + 72, cy);
+        ctx.quadraticCurveTo(cx + 10, cy + 10, cx, cy + 72);
+        ctx.quadraticCurveTo(cx - 10, cy + 10, cx - 72, cy);
+        ctx.quadraticCurveTo(cx - 10, cy - 10, cx, cy - 72);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.globalAlpha = 0.22;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    };
+
+    const createGlassTileTexture = ({ bgColor1, bgColor2, borderColor, emblem, tag }) => {
       const canvas = document.createElement('canvas');
       canvas.width = 512;
       canvas.height = 512;
@@ -112,9 +243,21 @@ export default function ProjectsCanvas3D({ containerRef }) {
       ctx.stroke();
 
       // Fine inner specular highlight line
-      ctx.strokeStyle = 'rgba(255, 246, 224, 0.25)';
+      ctx.strokeStyle = 'rgba(255, 246, 224, 0.22)';
       ctx.lineWidth = 4;
       ctx.stroke();
+
+      // Custom minimalist vector icon inside box
+      drawEmblem(ctx, emblem, borderColor);
+
+      // Subtle micro label at bottom of tile
+      if (tag) {
+        ctx.fillStyle = 'rgba(245, 232, 199, 0.88)';
+        ctx.font = '700 34px "Inter", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tag, 256, 396);
+      }
 
       const texture = new THREE.CanvasTexture(canvas);
       texture.colorSpace = THREE.SRGBColorSpace;
@@ -124,9 +267,11 @@ export default function ProjectsCanvas3D({ containerRef }) {
       return texture;
     };
 
-    // 6 Dark Metallic & Champagne Gold 3D Glass Tiles positioned cleanly inside frame
+    // 6 Dark Metallic & Champagne Gold 3D Glass Tiles with Featured Work vector icons
     const tilesConfig = [
       {
+        emblem: 'pulse',
+        tag: '01 · BLOOD TN',
         bgColor1: '#352A14',
         bgColor2: '#141008',
         borderColor: '#DFC692',
@@ -135,10 +280,12 @@ export default function ProjectsCanvas3D({ containerRef }) {
         yFrac: 0.72,
         z: 1.0,
         scale: 1.08,
-        tiltZ: -0.22,
+        tiltZ: -0.2,
         speed: 0.95,
       },
       {
+        emblem: 'calendar',
+        tag: '02 · NOVACAL',
         bgColor1: '#1E1E24',
         bgColor2: '#0B0B0E',
         borderColor: '#C9B47D',
@@ -146,11 +293,13 @@ export default function ProjectsCanvas3D({ containerRef }) {
         xFrac: 0.7,
         yFrac: 0.68,
         z: 1.25,
-        scale: 1.02,
-        tiltZ: 0.2,
+        scale: 1.04,
+        tiltZ: 0.18,
         speed: 1.08,
       },
       {
+        emblem: 'chart',
+        tag: '03 · APEX LAB',
         bgColor1: '#2A2211',
         bgColor2: '#0E0C07',
         borderColor: '#DFC692',
@@ -158,11 +307,13 @@ export default function ProjectsCanvas3D({ containerRef }) {
         xFrac: -0.72,
         yFrac: 0.02,
         z: 1.3,
-        scale: 0.96,
-        tiltZ: 0.16,
+        scale: 0.98,
+        tiltZ: 0.14,
         speed: 0.9,
       },
       {
+        emblem: 'vercel',
+        tag: 'LIVE · DEPLOY',
         bgColor1: '#1C1B18',
         bgColor2: '#090908',
         borderColor: '#C9B47D',
@@ -170,11 +321,13 @@ export default function ProjectsCanvas3D({ containerRef }) {
         xFrac: 0.72,
         yFrac: -0.04,
         z: 1.15,
-        scale: 1.0,
-        tiltZ: -0.18,
+        scale: 1.02,
+        tiltZ: -0.16,
         speed: 1.02,
       },
       {
+        emblem: 'code',
+        tag: 'WEB · 3D UI',
         bgColor1: '#232018',
         bgColor2: '#0C0B08',
         borderColor: '#C9B47D',
@@ -182,11 +335,13 @@ export default function ProjectsCanvas3D({ containerRef }) {
         xFrac: -0.68,
         yFrac: -0.68,
         z: 1.05,
-        scale: 0.98,
-        tiltZ: 0.22,
+        scale: 1.0,
+        tiltZ: 0.2,
         speed: 1.05,
       },
       {
+        emblem: 'ai',
+        tag: 'AI · BUILD',
         bgColor1: '#352A14',
         bgColor2: '#131008',
         borderColor: '#DFC692',
@@ -195,7 +350,7 @@ export default function ProjectsCanvas3D({ containerRef }) {
         yFrac: -0.66,
         z: 1.2,
         scale: 1.06,
-        tiltZ: -0.2,
+        tiltZ: -0.18,
         speed: 0.96,
       },
     ];
