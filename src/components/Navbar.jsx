@@ -46,7 +46,7 @@ export default function Navbar({ isLoaded = false }) {
   }, []);
 
   const navLinks = [
-    { name: 'WORK', href: '#work' },
+    { name: 'WORK', href: '#projects' },
     { name: 'ABOUT', href: '#about' },
     { name: 'ACHIEVEMENTS', href: '#achievements' },
     { name: 'EXPERTISE', href: '#expertise' },

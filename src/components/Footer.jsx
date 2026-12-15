@@ -73,7 +73,7 @@ export default function Footer() {
               <li><a href="#hero" className="hover:text-[#C9B47D] hover:translate-x-1 inline-block transition-transform duration-200">Hero</a></li>
               <li><a href="#about" className="hover:text-[#C9B47D] hover:translate-x-1 inline-block transition-transform duration-200">About Me</a></li>
               <li><a href="#expertise" className="hover:text-[#C9B47D] hover:translate-x-1 inline-block transition-transform duration-200">Expertise & 3D</a></li>
-              <li><a href="#work" className="hover:text-[#C9B47D] hover:translate-x-1 inline-block transition-transform duration-200">Projects</a></li>
+              <li><a href="#projects" className="hover:text-[#C9B47D] hover:translate-x-1 inline-block transition-transform duration-200">Projects</a></li>
               <li><a href="#achievements" className="hover:text-[#C9B47D] hover:translate-x-1 inline-block transition-transform duration-200">Achievements</a></li>
               <li><a href="#contact" className="hover:text-[#C9B47D] hover:translate-x-1 inline-block transition-transform duration-200">Contact</a></li>
             </ul>

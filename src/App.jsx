@@ -6,7 +6,6 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutMe from './components/AboutMe';
 import Expertise from './components/Expertise';
-import WorkTransition from './components/WorkTransition';
 import Projects from './components/Projects';
 import Achievements from './components/Achievements';
 import Contact from './components/Contact';
@@ -59,7 +58,6 @@ export default function App() {
           <Hero isLoaded={loadingComplete} />
           <AboutMe />
           <Expertise />
-          <WorkTransition />
           <Projects />
           <Achievements />
           <Contact />
